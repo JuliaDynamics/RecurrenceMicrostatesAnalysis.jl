@@ -86,47 +86,47 @@ function get_probs!(dataset, timeseries, N)
     end
 end</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">get_probs! (generic function with 1 method)</code></pre><p>Note that we are also using the recurrence threshold and the recurrence entropy as features. This follows (<a href="../refs/#Spezzatto2024ML" id="Spezzatto2024ML-cite-3">Spezzatto <em>et al.</em>, 2024</a>), but it is not strictly necessary. If your input has a stable threshold range that maximizes the recurrence entropy, it is possible to use a mean threshold to compute all probability distributions and use only these distributions as features for the machine learning model.</p><p>Computing our feature vectors:</p><ul><li>Train</li></ul><pre><code class="language-julia hljs">get_probs!(train_dataset, train_timeseries, N)
 train_dataset</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">514×1000 Matrix{Float64}:
- 16.7505       16.7812       16.3221       …  18.125        17.8448
-  7.4516        7.39312       7.45101          7.63122       7.60344
-  0.00074358    0.000294868   0.00206408       0.00206408    0.00229484
-  0.0162562     0.0156665     0.0188716        0.0147306     0.0159742
-  0.00196151    0.00121793    0.00234612       0.00370508    0.00421789
-  0.0124357     0.0110896     0.0127947    …   0.0111152     0.0119998
-  0.00756401    0.00599992    0.00893578       0.0073717     0.00794862
-  0.00671786    0.00692299    0.00691017       0.00716657    0.00734606
-  0.00626915    0.00569223    0.0064871        0.00702555    0.00738452
-  0.00198715    0.00182049    0.00247433       0.00117947    0.00135896
+ 16.4676       16.6582       16.7584       …  18.1528       17.7471
+  7.47004       7.46673       7.44425          7.62132       7.56888
+  0.0022692     0.00169229    0.00141024       0.00315381    0.00960244
+  0.0187305     0.0180511     0.0196151        0.0148844     0.0183716
+  0.00271791    0.00249997    0.00192305       0.00396149    0.0057307
+  0.0135767     0.0120127     0.0137562    …   0.0111152     0.0113845
+  0.0102178     0.00838451    0.00876912       0.00670504    0.00987167
+  0.00653838    0.00757683    0.00483327       0.00675632    0.00846143
+  0.00801272    0.00691017    0.00687171       0.00633325    0.00765375
+  0.00269227    0.0020769     0.00253843       0.00166665    0.0020769
   ⋮                                        ⋱                
-  0.00298714    0.00203844    0.00239741   …   0.00324355    0.00293586
-  0.00912809    0.00887168    0.00739734       0.00847425    0.00925629
-  0.0100512     0.00976911    0.00905117       0.00575634    0.00467943
-  3.8461e-5     6.41017e-5    2.56407e-5       0.000205126   0.000166665
-  0.00862809    0.00782041    0.00589736       0.00475635    0.00438456
-  0.000487173   0.000448712   0.000410251  …   0.000641017   0.000410251
-  0.00260253    0.00201279    0.00266663       0.0029615     0.00285894
-  0.00180767    0.00126921    0.00161536       0.00191023    0.00237176
-  0.0227689     0.0133332     0.0218587        0.0412431     0.0438841</code></pre><ul><li>Test</li></ul><pre><code class="language-julia hljs">get_probs!(test_dataset, test_timeseries, N)
+  0.00401277    0.0038461     0.00270509   …   0.00316663    0.00287176
+  0.00838451    0.00861527    0.00993577       0.00955116    0.00983321
+  0.00893578    0.00991013    0.00955116       0.00564095    0.00538455
+  0.000153844   0.000230766   0.000102563      0.000282048   0.000269227
+  0.00688453    0.00773067    0.0074999        0.00469225    0.00538455
+  0.000769221   0.000807682   0.000602556  …   0.000538455   0.000602556
+  0.00369226    0.00369226    0.0028333        0.00229484    0.00299996
+  0.00216664    0.00206408    0.00161536       0.00206408    0.00202562
+  0.0329483     0.0336021     0.0230894        0.0459097     0.0638966</code></pre><ul><li>Test</li></ul><pre><code class="language-julia hljs">get_probs!(test_dataset, test_timeseries, N)
 test_dataset</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">514×250 Matrix{Float64}:
- 16.6008       16.6022       16.6618       …  18.0563       18.0993
-  7.44666       7.42929       7.4447           7.62075       7.61157
-  0.00142306    0.000846143   0.00216664       0.0015769     0.00451276
-  0.0197049     0.0168716     0.0178587        0.0138844     0.0140255
-  0.00291022    0.00165382    0.00242305       0.0035256     0.00396149
-  0.0128332     0.0123716     0.0125383    …   0.0116024     0.0109358
-  0.00937167    0.00770503    0.00842297       0.00758965    0.00657684
-  0.00624351    0.00675632    0.00715375       0.00851271    0.00716657
-  0.00770503    0.00673068    0.00652556       0.00620505    0.00624351
-  0.00255125    0.00194869    0.00244869       0.00106409    0.00174357
+ 16.4176       16.5028       16.7844       …  17.7538       17.9763
+  7.4448        7.42514       7.47012          7.62986       7.62568
+  0.00126921    0.00242305    0.00149998       0.00292304    0.00071794
+  0.0182049     0.0198074     0.0179998        0.0164741     0.0128075
+  0.00197433    0.00282048    0.00237176       0.00442302    0.00319227
+  0.0126152     0.0123332     0.0123845    …   0.0118588     0.0119229
+  0.00832041    0.0102819     0.00808964       0.00787169    0.00633325
+  0.00666658    0.00615377    0.00646146       0.00765375    0.00725632
+  0.00707683    0.00760247    0.00689735       0.00619223    0.00644864
+  0.00232048    0.00238458    0.00199997       0.00108973    0.000935885
   ⋮                                        ⋱                
-  0.00307688    0.00266663    0.00267945   …   0.00294868    0.00271791
-  0.00961526    0.0081922     0.00988449       0.00928193    0.00942296
-  0.00926911    0.00946142    0.00899988       0.00561531    0.00561531
-  5.12814e-5    5.12814e-5    5.12814e-5       0.000435892   0.000205126
-  0.00776913    0.0066794     0.00739734       0.00501276    0.00460251
-  0.000538455   0.00038461    0.000538455  …   0.000705119   0.000435892
-  0.0030256     0.00256407    0.00260253       0.00288458    0.00282048
-  0.00152562    0.00148716    0.00141024       0.00206408    0.00173075
-  0.0278586     0.0173075     0.0303073        0.0487045     0.050666</code></pre><h3 id="Defining-the-neural-network-model"><a class="docs-heading-anchor" href="#Defining-the-neural-network-model">Defining the neural network model</a><a id="Defining-the-neural-network-model-1"></a><a class="docs-heading-anchor-permalink" href="#Defining-the-neural-network-model" title="Permalink"></a></h3><p>Here, we use <strong>Flux.jl</strong> to define our model. As mentioned before, we are using a multi-layer perceptron. However, it is also possible to use other approaches, e.g., random forests (<a href="../refs/#Silveira2025ML" id="Silveira2025ML-cite-1">Silveira <em>et al.</em>, 2025</a>).</p><pre><code class="language-julia hljs">using Flux
+  0.00248715    0.00310252    0.0030897    …   0.00230766    0.00252561
+  0.00775631    0.00942296    0.00937167       0.00794862    0.0081922
+  0.00978193    0.00911527    0.00935885       0.00460251    0.00561531
+  0.000179485   0.000192305   0.000128203      0.000410251   0.000192305
+  0.00634607    0.00675632    0.00789733       0.00451276    0.00505122
+  0.000512814   0.000653838   0.000641017  …   0.000628197   0.000679478
+  0.00288458    0.00310252    0.00248715       0.00246151    0.00256407
+  0.0013846     0.00198715    0.00165382       0.00202562    0.002141
+  0.0160895     0.0370893     0.0296791        0.0421148     0.0353201</code></pre><h3 id="Defining-the-neural-network-model"><a class="docs-heading-anchor" href="#Defining-the-neural-network-model">Defining the neural network model</a><a id="Defining-the-neural-network-model-1"></a><a class="docs-heading-anchor-permalink" href="#Defining-the-neural-network-model" title="Permalink"></a></h3><p>Here, we use <strong>Flux.jl</strong> to define our model. As mentioned before, we are using a multi-layer perceptron. However, it is also possible to use other approaches, e.g., random forests (<a href="../refs/#Silveira2025ML" id="Silveira2025ML-cite-1">Silveira <em>et al.</em>, 2025</a>).</p><pre><code class="language-julia hljs">using Flux
 
 model = Chain(
     Dense(2^(N * N) + 2 =&gt; 512, identity),
@@ -174,4 +174,4 @@ function get_quantifiers(predict, trusty, classes)
 end
 
 accuracy = get_quantifiers(model(test_dataset), test_labels, ρ_cls)
-accuracy * 100</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">100.0</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../api/">« API</a><a class="docs-footer-nextpage" href="../dev/">Developers docs »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 2 December 2026 13:23">Wednesday 2 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
+accuracy * 100</code></pre><pre class="documenter-example-output"><code class="nohighlight hljs ansi">100.0</code></pre></article><nav class="docs-footer"><a class="docs-footer-prevpage" href="../api/">« API</a><a class="docs-footer-nextpage" href="../dev/">Developers docs »</a><div class="flexbox-break"></div><p class="footer-message">Powered by <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> and the <a href="https://julialang.org/">Julia Programming Language</a>.</p></nav></div><div class="modal" id="documenter-settings"><div class="modal-background"></div><div class="modal-card"><header class="modal-card-head"><p class="modal-card-title">Settings</p><button class="delete"></button></header><section class="modal-card-body"><p><label class="label">Theme</label><div class="select"><select id="documenter-themepicker"><option value="auto">Automatic (OS)</option><option value="documenter-light">documenter-light</option><option value="documenter-dark">documenter-dark</option><option value="catppuccin-latte">catppuccin-latte</option><option value="catppuccin-frappe">catppuccin-frappe</option><option value="catppuccin-macchiato">catppuccin-macchiato</option><option value="catppuccin-mocha">catppuccin-mocha</option></select></div></p><hr/><p>This document was generated with <a href="https://github.com/JuliaDocs/Documenter.jl">Documenter.jl</a> version 1.20.0 on <span class="colophon-date" title="Wednesday 2 December 2026 13:46">Wednesday 2 December 2026</span>. Using Julia version 1.13.4.</p></section><footer class="modal-card-foot"></footer></div></div></div></body></html>
